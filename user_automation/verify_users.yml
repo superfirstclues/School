@@ -1,0 +1,27 @@
+---
+- name: Verify all user accounts
+  hosts: all
+  gather_facts: no
+  
+  tasks:
+    - name: Check switch users
+      ios_command:
+        commands:
+          - show running-config | include username
+      when: "'switches' in group_names"
+      register: switch_users
+      
+    - name: Display switch users
+      debug:
+        var: switch_users.stdout_lines
+      when: "'switches' in group_names"
+      
+    - name: Check Windows users
+      win_shell: Get-LocalUser | Where-Object {$_.Enabled -eq $true} | Select Name
+      when: "'windows_desktops' in group_names or 'test_boxes' in group_names"
+      register: win_users
+      
+    - name: Display Windows users
+      debug:
+        var: win_users.stdout_lines
+      when: "'windows_desktops' in group_names or 'test_boxes' in group_names"

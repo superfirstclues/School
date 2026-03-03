@@ -1,0 +1,43 @@
+---
+access_closet_1:
+  building: "N-CoreA-01"
+  network: "10.10.1.0/24"
+  gateway: "10.10.1.1"
+  
+  switches:
+    - name: "Access-Switch-1"
+      ip: "10.10.1.11"
+      model: "Cisco Catalyst 2960"
+      username: "admin"
+      password: "cisco123"
+      device_type: "cisco_ios"
+      uplink_port: "GigabitEthernet0/1"
+      
+    - name: "Access-Switch-2"
+      ip: "10.10.1.12"
+      model: "Cisco Catalyst 2960"
+      username: "admin"
+      password: "cisco123"
+      device_type: "cisco_ios"
+      uplink_port: "GigabitEthernet0/1"
+      
+    - name: "Access-Switch-3"
+      ip: "10.10.1.13"
+      model: "Cisco Catalyst 2960"
+      username: "admin"
+      password: "cisco123"
+      device_type: "cisco_ios"
+      uplink_port: "GigabitEthernet0/1"
+      
+    - name: "Access-Switch-4"
+      ip: "10.10.1.14"
+      model: "Cisco Catalyst 2960"
+      username: "admin"
+      password: "cisco123"
+      device_type: "cisco_ios"
+      uplink_port: "GigabitEthernet0/1"
+
+  core_switch:
+    name: "N-CoreA-01"
+    ip: "10.10.1.1"
+    model: "Cisco Catalyst 4500"

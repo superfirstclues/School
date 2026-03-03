@@ -1,0 +1,92 @@
+---
+- name: PART 1 - Create switch user accounts
+  hosts: switches
+  gather_facts: no
+  
+  tasks:
+    - name: Create Local-Admin on Cisco switches
+      ios_config:
+        lines:
+          - username Local-Admin privilege 15 secret WGU123
+        save_when: changed
+      
+    - name: Verify switch user
+      ios_command:
+        commands:
+          - show running-config | include username Local-Admin
+      register: switch_verify
+      
+    - name: Confirm switch user
+      debug:
+        msg: "SUCCESS: Local-Admin created on {{ inventory_hostname }}"
+      when: "'Local-Admin' in switch_verify.stdout[0]"
+
+- name: PART 2 - Create Windows desktop users
+  hosts: windows_desktops
+  gather_facts: no
+  
+  tasks:
+    - name: Create DesktopUser1
+      win_user:
+        name: DesktopUser1
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+        
+    - name: Create DesktopUser2
+      win_user:
+        name: DesktopUser2
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+        
+    - name: Create DesktopUser3
+      win_user:
+        name: DesktopUser3
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+        
+    - name: Create DesktopUser4
+      win_user:
+        name: DesktopUser4
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+      
+    - name: Verify desktop users
+      win_shell: Get-LocalUser | Where-Object {$_.Name -like "DesktopUser*"} | Select Name, Enabled
+      register: desktop_verify
+      
+    - name: Show desktop users
+      debug:
+        var: desktop_verify.stdout_lines
+
+- name: PART 3 - Create test box users
+  hosts: test_boxes
+  gather_facts: no
+  
+  tasks:
+    - name: Create TestUser1 on ACCT network
+      win_user:
+        name: TestUser1
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+      when: "'ACCT' in inventory_hostname"
+      
+    - name: Create TestUser2 on MGMT network
+      win_user:
+        name: TestUser2
+        password: WGU123
+        state: present
+        groups: [Users, Administrators]
+      when: "'MGMT' in inventory_hostname"
+      
+    - name: Verify test users
+      win_shell: Get-LocalUser | Where-Object {$_.Name -like "TestUser*"} | Select Name, Enabled
+      register: test_verify
+      
+    - name: Show test users
+      debug:
+        var: test_verify.stdout_lines

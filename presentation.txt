@@ -1,0 +1,61 @@
+
+PANOPTO VIDEO PRESENTATION
+
+Follow along with execution of scripts an play to demonstrate it work through
+
+Hello. I am Student a network engineer with Autojor. This is my network automation proof-of-concept for the School District's Access Closet 1 in building N-CoreA-01. I will demonstrate VLAN deployment using Python and user account automation using Ansible.
+
+PART I: VLAN DEPLOYMENT
+
+Tool Verification
+
+First, verified Python libraries.
+
+Inventory
+
+Device inventory for four switches in Access Closet 1. IPs 10.10.1.11 through 10.10.1.14. Uplink to core at 10.10.1.1.
+
+Discovery
+
+Baseline existing VLANs. All switches connected. Only default VLANs present.
+
+Deployment
+
+Deploy four VLANs: User_Network, ACCT_Network, MGMT_Network, IT_Network. Maps VLAN 10-40 to switches 1-4. Configures access ports and trunk uplinks. VLANs created. Configurations saved.
+
+Verification
+
+All four VLANs active. Trunk ports configured. Manual confirmation. VLAN 10 present on Switch 1.
+
+Git Repository
+
+Code committed to GitLab repository [StudentID]_D417_1. WGU-Evaluation added as reporter.
+
+
+PART II: USER ACCOUNT AUTOMATION
+
+Ansible Setup
+
+Verified Ansible installation.
+
+Inventory
+
+Inventory file with three groups: switches, windows_desktops, test_boxes. All devices use Local-Admin, WGU123.
+
+Switch Users
+
+Create Local-Admin on switches with privilege 15. Completed on all four switches.
+
+Windows Users
+
+Create desktop users. DesktopUser1 through DesktopUser4 created with local admin rights. TestUser1 on ACCT_Network. TestUser2 on MGMT_Network.
+
+Verification
+
+All users confirmed on respective devices.
+
+Git Repository
+
+Committed to [StudentID]_D417_2.
+
+VLAN deployment and user account automation demonstrated. Python scripts configure four VLANs across access switches. Ansible playbooks create ten user accounts on network devices and workstations. Solutions use industry-standard tools, include error handling, and scale to full district deployment. Thank you.

@@ -1,0 +1,8 @@
+version: '3'
+services:
+  ansible:
+    image: ansible/ansible:latest
+    volumes:
+      - .:/ansible
+    working_dir: /ansible
+    command: ansible-playbook -i hosts.ini playbook.yml

@@ -1,0 +1,22 @@
+[
+  {
+    "switch_name": "Access-Switch-1",
+    "error": "Connection timeout to Access-Switch-1",
+    "status": "failed"
+  },
+  {
+    "switch_name": "Access-Switch-2",
+    "error": "Connection timeout to Access-Switch-2",
+    "status": "failed"
+  },
+  {
+    "switch_name": "Access-Switch-3",
+    "error": "Connection timeout to Access-Switch-3",
+    "status": "failed"
+  },
+  {
+    "switch_name": "Access-Switch-4",
+    "error": "Connection timeout to Access-Switch-4",
+    "status": "failed"
+  }
+]
